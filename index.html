@@ -30,7 +30,7 @@
 <meta property="og:image" content="og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>오늘의 이야기</title>
-<meta name="claude:search" content="아기에게 들려줄 말걸기 소재를 하루 세 개 골라주는 오늘의 이야기와, 가족이 함께 성경 말씀을 읽고 나누며 기도를 적는 말씀·기도 화면을 합친 웹 시제품입니다. 월령과 계절에 맞는 이야기 흐름과 아기 반응 메모, 월령별 말 발달 안내, 말씀과 이어지는 저녁 이야기, 찬송과 함께 나눌 질문, 기도문 쓰기, 아기가 한 말을 모으는 말 사전, 성장 일기가 아래 탭으로 나뉩니다. 주제마다 아기 이름이 들어간 동화가 들어 있고, Claude 안에서는 새 동화를 써 주고 소리 내어 읽어 줍니다. 기록을 모아 돌 기념 책으로 미리 보고 PDF로 받을 수 있습니다. 사용법 버튼을 누르면 손가락 표시가 화면을 직접 눌러 보이는 안내가 재생됩니다. 밤하늘과 별, 언덕 위 작은 집 머리그림이 있는 동화책 테마이며 가정예배, 큐티, 육아 말걸기 앱과 비슷합니다.">
+<meta name="claude:search" content="아기에게 들려줄 말걸기 소재를 하루 세 개 골라주는 오늘의 이야기와, 가족이 함께 성경 말씀을 읽고 나누며 기도를 적는 말씀·기도 화면을 합친 웹 시제품입니다. 월령과 계절에 맞는 이야기 흐름과 아기 반응 메모, 월령별 말 발달 안내, 말씀과 이어지는 저녁 이야기, 찬송과 함께 나눌 질문, 기도문 쓰기, 아기가 한 말을 모으는 말 사전, 성장 일기가 아래 탭으로 나뉩니다. 주제마다 아기 이름이 들어간 동화가 들어 있고, Claude 안에서는 새 동화를 써 주고 소리 내어 읽어 줍니다. 기록을 모아 돌 기념 책으로 미리 보고 PDF로 받을 수 있습니다. 이야기를 해준 날마다 별 스티커가 모여 별자리가 완성됩니다. 사용법 버튼을 누르면 손가락 표시가 화면을 직접 눌러 보이는 안내가 재생됩니다. 밤하늘과 별, 언덕 위 작은 집 머리그림이 있는 동화책 테마이며 가정예배, 큐티, 육아 말걸기 앱과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Gaegu:wght@700&display=swap">
 <style>
@@ -217,6 +217,24 @@ select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:1
 .btale[open] summary{color:var(--acc)}
 .btale .taletext h3{display:none}
 .btale .taletext{margin-top:6px}
+.starchip{margin-left:4px;font-family:Jua,sans-serif;font-size:17px;color:var(--gold);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;padding:0 6px}
+.sky{background:linear-gradient(180deg,#1d2459 0%,#3a3f8f 70%,#5a4c8f 100%);color:#fff;border-radius:22px;padding:18px 18px 14px;margin-top:8px}
+.skyhead{display:flex;align-items:baseline;gap:8px}
+.skyhead b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(40px,9vw,52px);line-height:1;color:var(--gold)}
+.sky svg{display:block;width:100%;height:auto;margin-top:6px}
+.sky p{margin:4px 0 0;color:rgba(255,255,255,.9);font-size:15px}
+.sky .cname{font-family:Jua,sans-serif;font-size:20px;color:#fff}
+.cdone{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cdone span{background:var(--accbg);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:14px}
+.d svg{display:block;width:100%;aspect-ratio:1}
+#cele{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(12,10,40,.6);padding:20px}
+#cele[hidden]{display:none}
+.celebox{width:min(100%,420px);background:linear-gradient(180deg,#1d2459,#4b4494);color:#fff;border-radius:26px;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:pop .5s ease-out}
+#celeSvg svg{display:block;width:100%;height:auto}
+.celebox h3{font-family:Jua,sans-serif;font-size:26px;color:var(--gold);margin:8px 0 4px}
+.celebox p{margin:0 0 14px;word-break:keep-all}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+
 </style>
 <div class="view" id="v-story">
 <div class="wrap"><details class="card dev" id="dev"><summary id="devT">우리 아기 말 발달</summary><div id="devB"></div></details></div>
@@ -340,6 +358,11 @@ select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:1
 </div>
 
 <div class="view" id="v-log" hidden>
+<section class="wrap rec" id="starSec">
+  <h2>별 스티커</h2>
+  <div class="sky"><div class="skyhead"><b id="starN">0</b><span>모은 별</span></div><div id="consNow"></div><p id="consTxt"></p></div>
+  <div class="cdone" id="consDone"></div>
+</section>
 <section class="wrap rec" style="padding-bottom:8px"><a class="wide" id="bookEntry" href="#book" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;text-decoration:none;font-family:Jua,sans-serif;font-size:19px">돌 기념 책 만들기</a></section>
 
 <style>
@@ -403,6 +426,7 @@ select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:1
 .tb .go{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 @media(max-width:600px){#tbub{padding:14px 16px}#tbub h3{font-size:19px}#tbub p{font-size:15px;margin-bottom:10px}#tbub .tb button{min-height:40px;padding:6px 13px;font-size:15px}}
 </style>
+<div id="cele" hidden role="dialog" aria-modal="true" aria-labelledby="celeT"><div class="celebox"><div id="celeSvg"></div><h3 id="celeT"></h3><p id="celeD"></p><button class="wide" id="celeOk" style="margin-top:0">고마워요</button></div></div>
 <div id="tour" hidden>
   <div id="tblock"></div><div id="thl"></div><div id="tfg"></div>
   <div id="tbub" role="dialog" aria-live="polite" aria-label="사용법 안내">
@@ -898,7 +922,7 @@ function render(){
   $('sub').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${dn}요일 · ${fill('{N이}')} ${a.m<1?'생후 '+a.d+'일':a.m+'개월'} · ${SNAME[SEASON[now.getMonth()+1]]}`+(a.m>24?' (24개월 이후 소재는 준비 중)':'');
   $('sample').hidden=!isSample||!!load('talk.profile',null);
   const cnt=picks.filter(p=>ids.includes(p.t.id)).length;
-  $('prog').innerHTML=picks.map((p,i)=>`<button type="button" class="pill${ids.includes(p.t.id)?' on':''}" data-go="${i}">${i<3?SLOTS[i]:'더 받은 '+(i-2)}</button>`).join('')+`<span class="cnt">오늘 ${cnt}/${picks.length}</span>`;
+  $('prog').innerHTML=picks.map((p,i)=>`<button type="button" class="pill${ids.includes(p.t.id)?' on':''}" data-go="${i}">${i<3?SLOTS[i]:'더 받은 '+(i-2)}</button>`).join('')+`<span class="cnt">오늘 ${cnt}/${picks.length}</span><a class="starchip" href="#log" aria-label="모은 별 ${starDays().length}개">✦ ${starDays().length}</a>`;
   const sl=$('cards').scrollLeft;$('cards').innerHTML=picks.map(card).join('');$('cards').scrollLeft=sl;updPos();
   $('addStory').hidden=!picks.left;
   $('addStory').textContent=cnt>=picks.length?'오늘 이야기 다 했어요! 하나 더 받기':'이야기 하나 더 받기';
@@ -906,10 +930,10 @@ function render(){
   $('mcount').textContent=Object.keys(done).filter(k=>k.startsWith(ym)&&done[k].length).length+'일';
   $('mlabel').textContent=`${now.getMonth()+1}월에 이야기해 준 날`;
   let h='';for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const n=Math.min(3,(done[key(d)]||[]).length);
-    h+=`<div class="d${i===0?' today':''}" title="${d.getMonth()+1}월 ${d.getDate()}일: ${n}개"><i class="${n?'l'+n:''}"></i><span>${d.getDate()}</span></div>`}
+    const lv=starLevel(key(d));h+=`<div class="d${i===0?' today':''}" title="${d.getMonth()+1}월 ${d.getDate()}일: 이야기 ${n}개"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${STAR}" fill="${['var(--line)','#ffdf8c','#ffc94d','#ffab1f'][lv]}" ${lv===3?'stroke="#e08a00" stroke-width=".8"':''} transform="${lv>=2?'':'translate(2 2) scale(.8)'}"/></svg><span>${d.getDate()}</span></div>`}
   $('days').innerHTML=h;
   $('kidLbl').textContent=fill('{N이}')+'의 생각';
-  renderDev();renderDiary();renderWords();renderTales();
+  renderDev();renderDiary();renderWords();renderTales();renderStars();
 }
 
 /* 아기 반응 메모 */
@@ -973,7 +997,7 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
     for(const k of Object.keys(swaps))if(k!==today)delete swaps[k];store('talk.swaps',swaps);render();
     b.blur();$('cards').children[+b.dataset.i]?.scrollIntoView({block:'start',inline:'center',behavior:'smooth'})}
   else if(a==='done'){const l=done[today]||(done[today]=[]);const i=l.indexOf(id);if(i>=0){l.splice(i,1);openState[id]=true;if(react[today]){delete react[today][id];store('talk.react',react)}}else{l.push(id);openState[id]=false}
-    store('talk.done',done);render()}
+    store('talk.done',done);render();checkCons()}
   else if(a==='react'){const m=document.querySelector(`[data-memo="${id}"]`);const cur=((react[today]||{})[id]||{}).r;
     setReact(id,{r:cur===b.dataset.r?'':b.dataset.r,m:m?m.value.trim():''});render()}
   else if(a==='tale'){makeTale(id)}
@@ -1155,7 +1179,7 @@ function taleUI(t){const sv=taleState[t.id],st=tales[t.id],bt=BT[t.id];if(!sampl
   return `<div class="tale"><h4>이 주제로 듣는 동화</h4>${ai?`<div class="taletext" id="tale-${t.id}">${sv&&!sv.text&&sv.err?'':taleHTML(txt)}</div>`:bt?`<details class="btale" data-bt="${t.id}"${openTale[t.id]?' open':''}><summary>「${F(bt.t)}」 펼쳐 읽기</summary><div class="taletext">${taleHTML(fill(bt.t)+'\n'+fill(bt.x))}</div></details>`:`<p class="small">${fill('{N이}')} 이름과 월령, 오늘의 주제로 짧은 동화를 새로 써 드려요.</p>`}
   ${sv&&sv.err?`<p class="small">${esc(sv.err)}</p>`:''}
   <div class="nav3">${sampleFn?`<button class="talego" data-a="tale" data-id="${t.id}"${sv&&sv.busy?' disabled':''}>${sv&&sv.busy?'동화를 쓰는 중…':st?'동화 새로 만들기':'Claude로 새 동화 만들기'}</button>`:''}${(st||bt)&&ttsApi&&!(sv&&sv.busy)?`<button data-a="speak" data-id="${t.id}" aria-pressed="${speakingId===t.id}">${speakingId===t.id?'읽기 멈추기':'소리 내어 읽어주기'}</button>`:''}</div></div>`}
-$('cards').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-bt]'))openTale[d.dataset.bt]=d.open},true);
+$('cards').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-bt]')){openTale[d.dataset.bt]=d.open;if(d.open&&!touring)markTale()}},true);
 function talePrompt(t){const a=age();
   return `너는 0~2세 아기에게 부모가 소리 내어 읽어주는 짧은 한국어 동화를 쓰는 작가야.
 [아기] 이름: ${prof.name||'아기'} (본문에서는 "${fill('{N이}')}"처럼 자연스럽게 불러줘) / 월령: ${a.m}개월 / 계절: ${SNAME[SEASON[now.getMonth()+1]]} / 읽어주는 사람: ${prof.p}
@@ -1175,7 +1199,7 @@ async function makeTale(id){const t=TT[id];if(!t||!sampleFn||(taleState[id]&&tal
   try{const r=await sampleFn(talePrompt(t),{onText:({text})=>{s.text=text;const el=document.getElementById('tale-'+id);if(el)el.innerHTML=taleHTML(text)}});
     const lines=String(r.text||s.text).split('\n').map(x=>x.trim()).filter(Boolean);
     if(lines.length<2)throw{code:'empty'};
-    tales[id]={title:lines[0].replace(/^제목\s*[:：]\s*/,''),text:lines.slice(1).join('\n'),at:today,topic:t.title};store('talk.tales',tales);delete taleState[id];toast('동화가 완성됐어요')}
+    tales[id]={title:lines[0].replace(/^제목\s*[:：]\s*/,''),text:lines.slice(1).join('\n'),at:today,topic:t.title};store('talk.tales',tales);delete taleState[id];taleRead[today]=true;store('talk.taleread',taleRead);toast('동화가 완성됐어요')}
   catch(e){const c=e&&e.code;s.busy=false;s.text='';
     s.err=c==='rate_limited'?'잠시 후 다시 시도해 주세요.':c==='not_granted'?'동화 만들기 사용이 꺼져 있어요.':'동화를 만들지 못했어요. 다시 눌러 주세요.';
     if(c==='not_granted')sampleFn=null}
@@ -1184,7 +1208,7 @@ async function speakTale(id){const st=tales[id]||(BT[id]&&{title:fill(BT[id].t),
   if(speakingId===id){ttsApi.stop();speakingId=null;render();return}
   const lines=[];let n=0;
   for(const l of [st.title,...st.text.split('\n')]){const x=l.replace(/\([^)]*\)/g,'').trim();if(!x)continue;if(n+x.length>1900)break;lines.push({text:x,voice:'rounded',language:'ko',rate:.9});n+=x.length}
-  speakingId=id;render();
+  speakingId=id;taleRead[today]=true;store('talk.taleread',taleRead);render();
   try{await ttsApi.speak(lines)}catch(e){if(e&&e.code==='not_granted')ttsApi=null;else if(e&&e.code==='rate_limited')toast('잠시 후 다시 읽어 드릴게요')}
   if(speakingId===id){speakingId=null;render()}}
 function renderTales(){const ids=Object.keys(tales).filter(id=>TT[id]).sort((a,b)=>tales[a].at<tales[b].at?1:-1);
@@ -1206,12 +1230,12 @@ function bookData(sample){const n=fill('{N이}');
     tales:[{title:n+'와 달님 기차',at:ago(5),text:'밤하늘에 구름 기차가 칙칙폭폭 내려왔어요.\n"'+n+', 같이 갈래?" 달님이 손을 흔들었어요.\n'+n+'와 '+prof.p+'는 구름 기차에 쏙 올라탔어요. 둥실둥실, 둥실둥실.\n반짝반짝 별님들이 "안녕!" 하고 인사했어요.\n집에 돌아온 '+n+'는 '+prof.p+' 품에 꼭 안겨 새근새근 잠들었어요.'}],
     shares:[{t:Date.now()-6*864e5,r:'시편 119:105',k:'하나님 말씀은 손전등 같아!',p:'어두울 때도 함께 계신다는 걸 기억하자.'}],
     prays:[{id:Date.now()-9*864e5,t:'하나님, '+n+'가 감기 빨리 낫게 해 주세요. 아멘.',done:true}],
-    days:88,stories:131};
+    days:88,stories:131,starN:88,cons:[{name:'아기 양 자리',kind:'sheep',date:ago(81)},{name:'작은 새 자리',kind:'bird',date:ago(74)},{name:'달님 자리',kind:'moon',date:ago(58)},{name:'꽃다발 자리',kind:'flower',date:ago(38)}],now:{name:fill('{N이} 자리'),kind:'heart',lit:6}};
   const rows=[];for(const d of Object.keys(react).sort())for(const id in react[d]){const x=react[d][id];if((x.r||x.m)&&TT[id])rows.push({d,t:fill(TT[id].title),r:R[x.r]||'',m:x.m||''})}
   const cnt={};for(const d in react)for(const id in react[d]){const x=react[d][id];if(x.r&&x.r!=='meh'&&TT[id])cnt[id]=(cnt[id]||0)+1}
   return{words:[...words].sort((a,b)=>a.d<b.d?-1:1),diary:rows,top:Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id])=>fill(TT[id].title)),
     tales:Object.keys(tales).filter(id=>TT[id]).map(id=>tales[id]).sort((a,b)=>a.at<b.at?-1:1),shares:[...D.log].reverse(),prays:[...D.pray].reverse(),
-    days:Object.keys(done).filter(k=>done[k].length).length,stories:Object.values(done).reduce((a,l)=>a+l.length,0)}}
+    days:Object.keys(done).filter(k=>done[k].length).length,stories:Object.values(done).reduce((a,l)=>a+l.length,0),starN:starDays().length,cons:consDone(starDays()),now:consState(starDays().length)}}
 function bookHTML(B){const n=fill('{N이}'),title=($('bkTitle').value.trim()||n+'의 첫 해 이야기책'),letter=$('bkLetter').value.trim();
   const tag=B.sample?'<span class="samp">예시</span>':'';let pg=0;const page=(cls,inner)=>`<section class="bk ${cls}">${tag}${inner}${cls==='cover'?'':`<div class="pn">${++pg}</div>`}</section>`;
   const out=[];
@@ -1219,6 +1243,7 @@ function bookHTML(B){const n=fill('{N이}'),title=($('bkTitle').value.trim()||n+
     <div class="ct"><h1>${esc(title)}</h1><p>${longD(prof.birth)} 태어난 ${esc(n)}의 이야기</p><p>${esc(prof.p)}가 모은 기록</p></div></section>`);
   out.push(page('',`<h2>함께한 시간</h2><p class="bsub">${esc(n)}에게 들려준 이야기와 ${esc(n)}가 들려준 말들</p><div class="stats"><div><b>${B.days}</b>이야기해 준 날</div><div><b>${B.stories}</b>들려준 이야기</div><div><b>${new Set(B.words.filter(w=>KNOW.includes(w.k)).map(w=>w.w)).size}</b>할 줄 아는 말</div><div><b>${B.tales.length}</b>함께 읽은 동화</div></div>
     ${B.top.length?`<h2 style="margin-top:26px;font-size:21px">${esc(n)}가 좋아한 이야기</h2>${B.top.map((t,i)=>`<div class="bit"><span class="bw" style="font-size:18px">${i+1}. ${esc(t)}</span></div>`).join('')}`:''}`));
+  if(B.starN)out.push(page('',`<h2>모은 별과 별자리</h2><p class="bsub">이야기를 들려준 날마다 하나씩 모은 별</p><div class="sky" style="border-radius:16px"><div class="skyhead"><b>${B.starN}</b><span>모은 별</span></div>${B.cons.length?`<p class="cname">${esc(B.cons[B.cons.length-1].name)}</p>`+consSVG(B.cons[B.cons.length-1].kind,99,440):`<p class="cname">${esc(B.now.name)}</p>`+consSVG(B.now.kind,B.now.lit,440)}</div>${B.cons.map(c=>`<div class="bit"><span class="bw" style="font-size:18px">✦ ${esc(c.name)}</span> <span class="bd">${longD(c.date)} 완성</span></div>`).join('')}`));
   if(B.words.length){const first=B.words.find(w=>KNOW.includes(w.k));
     out.push(page('',`<h2>${esc(n)}의 말 사전</h2><p class="bsub">처음 낸 소리부터 처음 한 말까지</p>${first?`<div class="first"><span class="bd">처음 한 말 · ${longD(first.d)}</span><b>${esc(first.w)}</b>${first.n?`<span class="bq">${esc(first.n)}</span>`:''}</div>`:''}
       ${B.words.map(w=>`<div class="bit"><span class="bw">${esc(w.w)}</span> <span class="bd">${esc(w.k)} · ${longD(w.d)}</span>${w.n?`<p class="bq">${esc(w.n)}</p>`:''}</div>`).join('')}`))}
@@ -1248,6 +1273,39 @@ $('bkPdf').addEventListener('click',async()=>{const b=$('bkPdf'),msg=$('bkMsg');
     if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'){dlApi=null;updBookBtn()}}
   finally{if(box)box.remove();b.disabled=false;delete msg.dataset.keep}});
 
+/* 별 스티커 */
+let taleRead=load('talk.taleread',{});if(typeof taleRead!=='object'||!taleRead)taleRead={};
+let starSeen=load('talk.starseen',[]);if(!Array.isArray(starSeen))starSeen=[];
+const CONS=[[7,'아기 양 자리','sheep'],[14,'작은 새 자리','bird'],[30,'달님 자리','moon'],[50,'꽃다발 자리','flower'],[100,'{N이} 자리','heart'],[200,'무지개 자리','rainbow'],[365,'첫 생일 자리','star']];
+const starDays=()=>Object.keys(done).filter(k=>done[k]&&done[k].length).sort();
+function starLevel(d){const n=(done[d]||[]).length;return !n?0:taleRead[d]?3:n>=3?2:1}
+function markTale(){if(taleRead[today])return;taleRead[today]=true;store('talk.taleread',taleRead);render()}
+function shape(k){const P=[];
+  if(k==='sheep')return[[28,44],[34,32],[48,27],[62,29],[74,35],[86,28],[95,34],[90,45],[74,51],[50,53],[34,51]];
+  if(k==='bird')return[[18,42],[32,38],[46,40],[56,31],[66,22],[79,19],[88,25],[80,32],[70,38],[56,47],[38,49]];
+  if(k==='moon'){for(let i=0;i<=6;i++){const a=(-110+i*220/6)*Math.PI/180;P.push([60+26*Math.sin(a),35-26*Math.cos(a)])}for(let i=5;i>=1;i--){const a=(-80+i*160/6)*Math.PI/180;P.push([52+18*Math.sin(a),35-20*Math.cos(a)])}return P}
+  if(k==='flower'){for(let i=0;i<12;i++){const a=i*Math.PI/6,r=i%2?10:24;P.push([60+r*Math.sin(a),35-r*Math.cos(a)])}return P}
+  if(k==='heart'){for(let i=0;i<14;i++){const t=i/14*2*Math.PI;P.push([60+1.6*16*Math.sin(t)**3,32-1.6*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])}return P}
+  if(k==='rainbow'){for(let i=0;i<=11;i++){const a=(-90+i*180/11)*Math.PI/180;P.push([60+40*Math.sin(a),58-40*Math.cos(a)])}return P}
+  for(let i=0;i<10;i++){const a=i*Math.PI/5,r=i%2?11:27;P.push([60+r*Math.sin(a),37-r*Math.cos(a)])}return P}
+let svgN=0;
+function consSVG(kind,lit,w){const pts=shape(kind),id='g'+(++svgN),open=kind==='bird'||kind==='rainbow',L=Math.min(lit,pts.length);let bg='',ln='',dots='';
+  for(let i=0;i<22;i++){const x=(i*47%120)+((i*13)%7),y=(i*29%66)+2;bg+=`<circle cx="${x}" cy="${y}" r="${i%3?.35:.55}" fill="#fff" opacity="${i%2?.35:.6}"/>`}
+  for(let i=0;i<pts.length-(open?1:0);i++){const a=pts[i],b=pts[(i+1)%pts.length],on=i+1<L||(i===pts.length-1&&L===pts.length);ln+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${on?'#ffe49a':'#fff'}" stroke-opacity="${on?.85:.12}" stroke-width="${on?.7:.4}"/>`}
+  pts.forEach((p,i)=>{dots+=i<L?`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="url(#${id})"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.5" fill="#ffd34d"/>`:`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.1" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".4"/>`});
+  return `<svg viewBox="0 0 120 70" width="${w||480}" height="${Math.round((w||480)*70/120)}" role="img" aria-label="별자리"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient></defs>${bg}${ln}${dots}</svg>`}
+function consState(n){let prev=0;for(const [m,name,kind] of CONS){if(n<m){const pts=shape(kind).length;return{m,name:fill(name),kind,lit:Math.floor((n-prev)/(m-prev)*pts),left:m-n}}prev=m}const c=CONS[CONS.length-1];return{m:c[0],name:fill(c[1]),kind:c[2],lit:99,left:0}}
+function consDone(days){return CONS.filter(c=>days.length>=c[0]).map(c=>({m:c[0],name:fill(c[1]),kind:c[2],date:days[c[0]-1]}))}
+function renderStars(){const days=starDays(),n=days.length,st=consState(n),dn=consDone(days);
+  $('starN').textContent=n;$('consNow').innerHTML=`<p class="cname">${esc(st.name)}</p>`+consSVG(st.kind,st.lit);
+  $('consTxt').textContent=st.left?`${st.name}까지 별 ${st.left}개 남았어요. 이야기를 해준 날마다 별이 하나씩 떠요.`:'모든 별자리를 완성했어요! 정말 고마워요.';
+  $('consDone').innerHTML=dn.map(c=>{const d=parse(c.date);return `<span>✦ ${esc(c.name)} · ${d.getMonth()+1}월 ${d.getDate()}일 완성</span>`}).join('')}
+function checkCons(){if(touring)return;const days=starDays();for(const [m,name,kind] of CONS){if(days.length>=m&&!starSeen.includes(m)){starSeen.push(m);store('talk.starseen',starSeen);
+  $('celeSvg').innerHTML=consSVG(kind,99);$('celeT').textContent=fill(name)+'를 완성했어요!';$('celeD').textContent=`${m}일 동안 ${fill('{N이}')}에게 이야기를 들려줬어요. 밤하늘에 새 별자리가 생겼어요.`;$('cele').hidden=false;$('celeOk').focus();break}}}
+$('celeOk').addEventListener('click',()=>{$('cele').hidden=true});
+{const n=starDays().length;let ch=false;for(const [m] of CONS)if(n>=m&&!starSeen.includes(m)){starSeen.push(m);ch=true}if(ch)store('talk.starseen',starSeen)}
+const STAR='M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z';
+
 /* 사용법 시뮬레이션 */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1267,29 +1325,26 @@ async function typeIn(el,text,my){for(let i=1;i<=text.length;i++){if(my!==tok)re
 function markDone(id){const l=done[today]||(done[today]=[]);if(!l.includes(id))l.push(id);openState[id]=false;render()}
 
 const TOUR=[
-{v:'story',el:()=>$('setbtn'),t:'먼저 아기 정보를 넣어요',d:'이름, 생일, 나를 부르는 말을 넣으면 이야기 속 이름과 월령이 우리 아기에 맞춰 바뀌어요.',act:async my=>tap($('setbtn'),my)},
+{v:'story',el:()=>$('setbtn'),t:'먼저 아기 정보를 넣어요',d:'이름, 생일, 나를 부르는 말을 넣으면 이야기와 동화 속 이름, 월령이 우리 아기에 맞춰 바뀌어요.',act:async my=>tap($('setbtn'),my)},
 {v:'story',el:()=>$('dev'),t:'지금 시기의 말 발달',d:'누르면 우리 아기 월령에 보이는 말 발달 모습과 말 거는 방법이 펼쳐져요.',act:async my=>{if(await tap($('dev').querySelector('summary'),my)){$('dev').open=true;await wait(80);place()}}},
-{v:'story',el:()=>$('prog'),t:'아침·오후·저녁 이야기',d:'하루에 이야기 3개가 나와요. 휴대폰에서는 카드를 옆으로 넘기거나, 위의 아침·오후·저녁 버튼을 눌러 바로 이동해요.',act:async my=>{
+{v:'story',el:()=>$('prog'),t:'아침·오후·저녁 이야기',d:'하루에 이야기 3개가 나와요. 휴대폰에서는 카드를 옆으로 넘기거나 위 버튼으로 바로 이동해요. 다 하면 "이야기 하나 더 받기"로 더 받을 수 있어요.',act:async my=>{
   const ps=$('prog').querySelectorAll('.pill');if(!await tap(ps[1],my))return;goCard(1);await wait(900);if(my!==tok)return;
   if(!await tap(ps[0],my))return;goCard(0);await wait(700);place()}},
-{v:'story',top:1,el:()=>fc(),t:'오늘의 이야기 카드',d:'시작 → 이어가기 → 놀이 → 마무리 순서로 아기에게 들려주세요. 반응을 기다리는 팁도 함께 있어요.'},
-{v:'story',el:()=>fc()&&(fc().querySelector('[data-a=more]')||fc().querySelector('.more')),t:'더 이어가기',d:'이야기가 금방 끝나면 눌러서 같은 주제로 할 말을 더 받아요.',act:async my=>{const b=fc().querySelector('[data-a=more]');if(b&&await tap(b,my)){extraOpen[fid()]=true;render();await wait(80);place()}}},
-{v:'story',el:()=>fc()&&(fc().querySelector('[data-a=swap]')||fc().querySelector('.acts')),t:'다른 이야기로 바꾸기',d:'마음에 안 들면 그 시간대 이야기만 다른 소재로 바꿀 수 있어요. (지금은 보여드리기만 할게요)',act:async my=>tap(fc().querySelector('[data-a=swap]'),my)},
-{v:'story',opt:1,el:()=>fc()&&fc().querySelector('.tale'),t:'이 주제로 듣는 동화',d:()=>sampleFn?'카드마다 주제에 맞는 동화가 들어 있어요. 눌러서 펼쳐 읽어 주세요. "Claude로 새 동화 만들기"를 누르면 매번 다른 동화도 써 줘요.':'카드마다 주제에 맞는 동화가 들어 있어요. 눌러서 펼쳐 아기에게 읽어 주세요.',act:async my=>{const sm=fc().querySelector('.btale summary');if(sm&&await tap(sm,my)){sm.parentElement.open=true;openTale[fid()]=true;await wait(120);place()}}},
-{v:'story',el:()=>fc()&&fc().querySelector('[data-a=done]'),t:'들려줬으면 체크!',d:'"오늘 해줬어요"를 누르면 카드가 접히고 오늘 기록에 남아요.',act:async my=>{if(await tap(fc().querySelector('[data-a=done]'),my)){markDone(fid());await wait(80);await show(fc(),my)}}},
+{v:'story',top:1,el:()=>fc(),t:'이야기 카드 읽기',d:'시작 → 이어가기 → 놀이 → 마무리 순서로 들려주세요. 짧으면 "더 이어가기", 마음에 안 들면 "다른 이야기"를 눌러요.',act:async my=>{const b=fc().querySelector('[data-a=more]');if(b&&await tap(b,my)){extraOpen[fid()]=true;render();await wait(80);await show(fc(),my,1)}}},
+{v:'story',opt:1,el:()=>fc()&&fc().querySelector('.tale'),t:'이 주제로 듣는 동화',d:()=>(sampleFn?'카드마다 주제에 맞는 동화가 들어 있고, "Claude로 새 동화 만들기"로 매번 다른 동화도 써 줘요.':'카드마다 주제에 맞는 동화가 들어 있어요. 눌러서 펼쳐 아기에게 읽어 주세요.')+' 동화까지 읽어주면 그날 별이 금색이 돼요.',act:async my=>{const sm=fc().querySelector('.btale summary');if(sm&&await tap(sm,my)){openTale[fid()]=true;taleRead[today]=true;render();await wait(120);place()}}},
+{v:'story',el:()=>fc()&&fc().querySelector('[data-a=done]'),t:'들려줬으면 체크!',d:'"오늘 해줬어요"를 누르면 카드가 접히고, 오늘 밤하늘에 별이 하나 떠요.',act:async my=>{if(await tap(fc().querySelector('[data-a=done]'),my)){markDone(fid());await wait(80);await show(fc(),my)}}},
 {v:'story',el:()=>fc()&&fc().querySelector('.react'),t:'아기 반응 남기기',d:'아기가 어땠는지 고르고 한 줄 메모를 남겨요. 좋아한 이야기는 다음에 더 자주 나와요.',act:async my=>{
   if(!await tap(fc().querySelector('[data-r=smile]'),my))return;setReact(fid(),{r:'smile'});render();await wait(60);place();
   const m=fc().querySelector('[data-memo]');if(!await tap(m,my))return;m.value='';if(!await typeIn(m,'냄비 소리에 깔깔 웃었어요',my))return;
   if(await tap(fc().querySelector('[data-a=memo]'),my)){setReact(fid(),{m:m.value});renderDiary();toast('메모를 저장했어요')}}},
-{v:'story',el:()=>$('addStory'),t:'이야기 하나 더 받기',d:'오늘 3개를 다 해도 버튼을 누르면 새 이야기를 더 받을 수 있어요.',act:async my=>tap($('addStory'),my)},
-{v:'word',top:1,el:()=>$('v-word').querySelector('.card'),t:'오늘의 말씀',d:'쉬운 말 풀이와 일반 번역, 찬송, 함께 나눌 질문이 있어요. 저녁 이야기와 이어지는 날에는 안내도 나와요.'},
-{v:'word',el:()=>$('kidSay'),t:'말씀 나눔 적기',d:'아이가 한 말과 부모의 나눔을 적고 저장하면 기록 탭에 쌓여요.',act:async my=>{const k=$('kidSay');if(await tap(k,my)){k.value='';await typeIn(k,'하나님 말씀은 손전등 같대!',my)}}},
+{v:'story',el:()=>$('prog').querySelector('.starchip'),t:'오늘의 별',d:'이야기를 해준 날마다 별이 하나씩 모여요. 3개를 다 하면 큰 별, 동화까지 읽어주면 금색 별이 돼요.',act:async my=>tap($('prog').querySelector('.starchip'),my)},
+{v:'word',top:1,el:()=>$('v-word').querySelector('.card'),t:'오늘의 말씀',d:'쉬운 말 풀이와 찬송, 함께 나눌 질문이 있어요. 아래 칸에 아이의 생각과 부모의 나눔을 적어 저장해요.'},
 {v:'pray',el:()=>$('starters'),t:'함께 기도문 만들기',d:'시작 문장을 누르고 아이의 말로 이어 적어요. 저장한 기도에는 "응답 받았어요"를 표시할 수 있어요.',act:async my=>{const b=$('starters').querySelector('button');if(await tap(b,my)){$('prayText').value=PS[0];await wait(300);place()}}},
 {v:'words',el:()=>$('wform'),t:'우리 아이 말 사전',d:'아기가 한 말을 종류, 날짜와 함께 적어요. 처음 한 말과 늘어나는 단어 수를 그래프로 보여줘요.',act:async my=>{const w=$('wWord');if(await tap(w,my)){w.value='';if(await typeIn(w,'맘마',my)){$('wKind').value='단어';await tap($('wform').querySelector('[type=submit]'),my)}}}},
-{v:'log',top:1,el:()=>$('diary').closest('section'),t:'성장 일기',d:'방금 남긴 아기 반응이 성장 일기에 들어왔어요. 이야기 기록, 동화 모음, 말씀 나눔 기록도 기록 탭에서 봐요.'},
-{v:'log',el:()=>$('bookEntry'),t:'돌 기념 책 만들기',d:'모인 기록을 한 권의 책으로 만들어요. 눌러 볼게요.',act:async my=>tap($('bookEntry'),my)},
-{v:'book',top:1,el:()=>$('bkPrev').querySelector('.bk'),t:'책 미리 보기와 PDF',d:'표지, 말 사전, 성장 일기, 동화, 편지가 담긴 책을 미리 보고 "PDF로 받기"로 저장해 인쇄할 수 있어요. 지금은 예시 기록으로 보여드려요.',act:async my=>{$('bkSample').checked=true;renderBook();await wait(80);await show($('bkPrev').querySelector('.bk'),my,1)}},
-{v:'story',el:()=>$('tourBtn'),t:'다 봤어요!',d:'방금 눌러본 체크, 메모, 예시 동화는 연습이라 원래대로 되돌려 놓을게요. 사용법은 언제든 다시 볼 수 있어요.'}
+{v:'log',top:1,el:()=>$('starSec'),t:'별 스티커와 별자리',d:'별이 7개 모이면 아기 양 자리, 30개면 달님 자리, 100개면 아기 이름이 붙은 별자리가 완성돼요. 성장 일기와 이야기 기록도 기록 탭에서 봐요.'},
+{v:'log',el:()=>$('bookEntry'),t:'돌 기념 책',d:'모인 기록과 별자리를 한 권의 책으로 만들어 미리 보고, PDF로 받아 인쇄할 수 있어요. (지금은 예시 기록으로 보여드려요)',act:async my=>{if(!await tap($('bookEntry'),my))return;
+  history.replaceState(null,'','#book');route();$('bkSample').checked=true;renderBook();curEl=()=>$('bkPrev').querySelector('.bk');await wait(80);await show(curEl(),my,1)}},
+{v:'story',el:()=>$('tourBtn'),t:'다 봤어요!',d:'방금 눌러본 체크, 메모, 별은 연습이라 원래대로 되돌려 놓을게요. 사용법은 언제든 다시 볼 수 있어요.'}
 ];
 function setPlay(){$('tPlay').textContent=playing?'일시정지':'자동 재생'}
 async function goStep(i){tok++;const my=tok,s=TOUR[i];ti=i;$('tfg').style.opacity=0;
@@ -1304,11 +1359,11 @@ async function goStep(i){tok++;const my=tok,s=TOUR[i];ti=i;$('tfg').style.opacit
   if(playing){await wait(Math.max(2600,dd.length*55));if(my===tok&&playing)nextStep()}}
 function nextStep(){if(ti<TOUR.length-1)goStep(ti+1);else endTour()}
 function startTour(){if(!$('tour').hidden)return;toggleSet(false);
-  snap={done:JSON.stringify(done),react:JSON.stringify(react),extra:JSON.stringify(extraN),words:JSON.stringify(words),eo:JSON.stringify(extraOpen),os:JSON.stringify(openState),
+  snap={tr:JSON.stringify(taleRead),ss:JSON.stringify(starSeen),done:JSON.stringify(done),react:JSON.stringify(react),extra:JSON.stringify(extraN),words:JSON.stringify(words),eo:JSON.stringify(extraOpen),os:JSON.stringify(openState),
     kid:$('kidSay').value,pray:$('prayText').value,ww:$('wWord').value,wk:$('wKind').value,dev:$('dev').open,bs:$('bkSample').checked};
   touring=true;playing=true;setPlay();openState[fid()]=true;render();$('cards').scrollLeft=0;updPos();$('tour').hidden=false;goStep(0)}
 function endTour(){tok++;if(!snap)return;touring=false;$('tour').hidden=true;
-  done=JSON.parse(snap.done);react=JSON.parse(snap.react);extraN=JSON.parse(snap.extra);words=JSON.parse(snap.words);
+  done=JSON.parse(snap.done);taleRead=JSON.parse(snap.tr);starSeen=JSON.parse(snap.ss);react=JSON.parse(snap.react);extraN=JSON.parse(snap.extra);words=JSON.parse(snap.words);
   for(const o of [[extraOpen,snap.eo],[openState,snap.os]]){for(const k in o[0])delete o[0][k];Object.assign(o[0],JSON.parse(o[1]))}
   $('kidSay').value=snap.kid;$('prayText').value=snap.pray;$('wWord').value=snap.ww;$('wKind').value=snap.wk;$('dev').open=snap.dev;$('bkSample').checked=snap.bs;for(const k in taleState)if(taleState[k].demo)delete taleState[k];for(const k in openTale)delete openTale[k];snap=null;
   history.replaceState(null,'','#story');route();render();showVerse();toast('사용법 안내를 마쳤어요')}
